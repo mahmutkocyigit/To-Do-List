@@ -1,0 +1,319 @@
+/* ===================================================
+   Genel sıfırlama ve temel ayarlar
+=================================================== */
+*, *::before, *::after {
+  box-sizing: border-box; /* Dolgu ve kenarlığı genişliğe dahil et */
+  margin: 0;
+  padding: 0;
+}
+
+/* Tüm sayfaya Inter yazı tipi ve yumuşak kaydırma uygula */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh; /* Tam ekran yüksekliği */
+  display: flex;
+  align-items: center;       /* Dikey ortala */
+  justify-content: center;   /* Yatay ortala */
+  /* Güzel mor-mavi degrade arka plan */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f64f59 100%);
+  padding: 2rem 1rem;         /* Mobilde kenar boşluğu */
+}
+
+/* ===================================================
+   Sayfa sarmalayıcısı — kartı ortalar
+=================================================== */
+.page-wrapper {
+  width: 100%;
+  max-width: 540px; /* Maksimum kart genişliği */
+}
+
+/* ===================================================
+   Ana kart — Glassmorphism efekti
+=================================================== */
+.card {
+  background: rgba(255, 255, 255, 0.92); /* Hafif şeffaf beyaz */
+  backdrop-filter: blur(20px);           /* Arka plan bulanıklığı */
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;                   /* Yuvarlak köşeler */
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.25),    /* Derin gölge */
+    0 8px 20px rgba(102, 126, 234, 0.15); /* Mor ton gölge */
+  overflow: hidden;
+}
+
+/* ===================================================
+   Kart başlık bölümü
+=================================================== */
+.card__header {
+  padding: 2.5rem 2rem 1.8rem;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea, #764ba2); /* Mor degrade */
+  color: #ffffff;
+}
+
+/* Büyük emoji ikonu */
+.header-icon {
+  font-size: 2.8rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  animation: bounce 2s ease-in-out infinite; /* Sekme animasyonu */
+}
+
+.card__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.card__subtitle {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  opacity: 0.85; /* Hafif soluk */
+}
+
+/* ===================================================
+   Giriş bölümü (input + buton yan yana)
+=================================================== */
+.input-section {
+  display: flex;              /* Flexbox ile yan yana diz */
+  gap: 0.6rem;                /* Elemanlar arası boşluk */
+  padding: 1.5rem 1.5rem 0.8rem;
+}
+
+/* Metin giriş kutusu stili */
+.task-input {
+  flex: 1;                    /* Kalan alanın tamamını kap */
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;       /* Üst elemandan yazı tipini miras al */
+  border: 2px solid #e8e8f0;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  background: #f9f9fc;
+  color: #2d2d3a;
+}
+
+/* Odaklanınca mor çerçeve + parlama */
+.task-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.18);
+  background: #ffffff;
+}
+
+/* Genel buton stili */
+.btn {
+  padding: 0.75rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Ekle butonu özel rengi */
+.btn--add {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #ffffff;
+  white-space: nowrap; /* Kelime kırılmasını engelle */
+  box-shadow: 0 4px 14px rgba(102, 126, 234, 0.4);
+}
+
+/* Ekle butonuna hover efekti */
+.btn--add:hover {
+  transform: translateY(-2px);            /* Hafif yukarı kayma */
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.55);
+}
+
+/* Tıklandığında aşağı baskı efekti */
+.btn--add:active {
+  transform: translateY(0);
+}
+
+/* ===================================================
+   Görev istatistiği (tamamlanan / toplam)
+=================================================== */
+.stats {
+  padding: 0 1.5rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #9292a8;
+  text-align: right;
+  min-height: 1.4rem; /* Yükseklik dalgalanmasını önle */
+}
+
+/* ===================================================
+   Görev listesi (ul)
+=================================================== */
+.task-list {
+  list-style: none;           /* Madde işaretlerini kaldır */
+  padding: 0.5rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;     /* Görevleri alt alta diz */
+  gap: 0.5rem;                /* Her görev arasına boşluk */
+  max-height: 380px;          /* Taşarsa kaydır */
+  overflow-y: auto;
+}
+
+/* Kaydırma çubuğu özelleştirme */
+.task-list::-webkit-scrollbar { width: 5px; }
+.task-list::-webkit-scrollbar-track { background: transparent; }
+.task-list::-webkit-scrollbar-thumb {
+  background: #d0d0e0;
+  border-radius: 99px;
+}
+
+/* ===================================================
+   Her görev satırı (li)
+=================================================== */
+.task-item {
+  display: flex;
+  align-items: center;        /* İçerikleri dikey ortala */
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: #ffffff;
+  border: 1.5px solid #ebebf5;
+  border-radius: 12px;
+  cursor: pointer;            /* Tıklanabilir görünüm */
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+  /* Görev ekleme animasyonu */
+  animation: slideIn 0.25s ease forwards;
+}
+
+/* Hover durumunda hafif arka plan ve yukarı kayma */
+.task-item:hover {
+  background: #f4f4ff;
+  border-color: #c9c9ef;
+  transform: translateY(-1px);
+}
+
+/* Tamamlandı durumu: üzeri çizili ve soluk */
+.task-item.completed {
+  background: #f7f7fb;
+  border-color: #e5e5f0;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through; /* Üzerini çiz */
+  color: #aaaabc;
+  font-style: italic;
+}
+
+/* Durum ikonu (daire veya tik) */
+.task-status-icon {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  border: 2px solid #c5c5e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: transparent;
+  transition: all 0.2s ease;
+  background: #ffffff;
+}
+
+/* Tamamlandığında tik ikonunu göster */
+.task-item.completed .task-status-icon {
+  background: linear-gradient(135deg, #56c99d, #38b28a);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+/* Görev metni */
+.task-text {
+  flex: 1;                    /* Kalan alanı kap */
+  font-size: 0.95rem;
+  color: #2d2d3a;
+  word-break: break-word;     /* Uzun kelimeleri kır */
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+  user-select: none;          /* Yanlışlıkla metin seçimini engelle */
+}
+
+/* Sil butonu */
+.btn--delete {
+  background: none;
+  border: none;
+  padding: 0.3rem 0.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #c8c8d8;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+  line-height: 1;
+}
+
+/* Sil butonuna hover efekti */
+.btn--delete:hover {
+  color: #e05a5a;             /* Kırmızı ton */
+  background: rgba(224, 90, 90, 0.1);
+  transform: scale(1.2);     /* Hafif büyüme */
+}
+
+/* ===================================================
+   Boş durum mesajı
+=================================================== */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1.5rem 2.5rem;
+  color: #b0b0c8;
+  display: none;              /* Varsayılan olarak gizli — JS açar */
+}
+
+.empty-state .empty-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
+}
+
+.empty-state p {
+  font-size: 0.9rem;
+}
+
+/* ===================================================
+   Animasyonlar
+=================================================== */
+
+/* Görev ekleme sürüşü */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Başlık ikonu sekerek hareket */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ===================================================
+   Duyarlı tasarım — küçük ekranlar
+=================================================== */
+@media (max-width: 420px) {
+  .card__title {
+    font-size: 1.45rem;
+  }
+
+  .btn--add {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.88rem;
+  }
+}

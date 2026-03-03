@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Karakter kodlaması ve mobil uyumluluk ayarları -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yapılacaklar Listesi</title>
+
+  <!-- Google Fonts: Inter yazı ailesi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Harici CSS dosyasını bağla -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ana sayfa sarmalayıcısı -->
+  <div class="page-wrapper">
+
+    <!-- Uygulama kartı -->
+    <div class="card" id="app">
+
+      <!-- Başlık bölümü -->
+      <header class="card__header">
+        <!-- Dekoratif emoji ikonu -->
+        <span class="header-icon">✅</span>
+        <h1 class="card__title">Yapılacaklar Listesi</h1>
+        <p class="card__subtitle">Görevlerini ekle, tamamla ve sil.</p>
+      </header>
+
+      <!-- Görev giriş formu -->
+      <section class="input-section" aria-label="Yeni görev ekle">
+        <!-- Metin giriş alanı -->
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="Yeni bir görev yaz..."
+          maxlength="100"
+          autocomplete="off"
+        />
+        <!-- Ekle butonu -->
+        <button id="addBtn" class="btn btn--add" aria-label="Görevi ekle">
+          Ekle
+        </button>
+      </section>
+
+      <!-- Tamamlanan / toplam görev sayacı -->
+      <div class="stats" id="stats" aria-live="polite">
+        <!-- JavaScript tarafından doldurulacak -->
+      </div>
+
+      <!-- Görev listesi -->
+      <ul class="task-list" id="taskList" aria-label="Görev listesi">
+        <!-- Görevler JavaScript ile buraya eklenir -->
+      </ul>
+
+      <!-- Liste boşken gösterilecek yer tutucu -->
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon">📝</span>
+        <p>Henüz görev yok. Hadi başla!</p>
+      </div>
+
+    </div><!-- /.card -->
+  </div><!-- /.page-wrapper -->
+
+  <!-- Harici JavaScript dosyasını bağla (body sonunda — DOM hazır olsun diye) -->
+  <script src="app.js"></script>
+</body>
+</html>
